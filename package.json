@@ -1,0 +1,29 @@
+{
+  "name": "@supaproxy/guardrail-pii-filter",
+  "version": "0.1.0",
+  "description": "Guardrail plugin that detects and redacts personally identifiable information before sending queries to the AI.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "@supaproxy/guardrails": ">=0.5.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NumstackPtyLtd/guardrail-pii-filter.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "supaproxy",
+    "guardrail",
+    "pii",
+    "privacy",
+    "redaction"
+  ]
+}

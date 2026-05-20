@@ -69,19 +69,17 @@ const plugin = {
       }
     }
 
-    // Phone numbers (international and local formats)
-    const phonePattern = /(\+?\d{1,3}[-.\s]?)?\(?\d{2,4}\)?[-.\s]?\d{3,4}[-.\s]?\d{3,4}/g
-    const phones = query.match(phonePattern)
-    if (phones) {
-      for (const phone of phones) {
-        if (phone.replace(/\D/g, '').length >= 10) {
-          detections.push({ type: 'phone', value: phone })
-          query = query.replace(phone, '[PHONE REDACTED]')
-        }
+    // Credit card numbers (16 digits, run before phone to avoid false match)
+    const ccPattern = /\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g
+    const ccs = query.match(ccPattern)
+    if (ccs) {
+      for (const cc of ccs) {
+        detections.push({ type: 'credit_card', value: cc })
+        query = query.replace(cc, '[CARD NUMBER REDACTED]')
       }
     }
 
-    // South African ID numbers (13 digits)
+    // South African ID numbers (13 digits, run before phone to avoid false match)
     const saIdPattern = /\b\d{13}\b/g
     const saIds = query.match(saIdPattern)
     if (saIds) {
@@ -91,13 +89,15 @@ const plugin = {
       }
     }
 
-    // Credit card numbers (basic Luhn-eligible patterns)
-    const ccPattern = /\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g
-    const ccs = query.match(ccPattern)
-    if (ccs) {
-      for (const cc of ccs) {
-        detections.push({ type: 'credit_card', value: cc })
-        query = query.replace(cc, '[CARD NUMBER REDACTED]')
+    // Phone numbers (international and local formats, runs last as catch-all)
+    const phonePattern = /(\+?\d{1,3}[-.\s]?)?\(?\d{2,4}\)?[-.\s]?\d{3,4}[-.\s]?\d{3,4}/g
+    const phones = query.match(phonePattern)
+    if (phones) {
+      for (const phone of phones) {
+        if (phone.replace(/\D/g, '').length >= 10) {
+          detections.push({ type: 'phone', value: phone })
+          query = query.replace(phone, '[PHONE REDACTED]')
+        }
       }
     }
 

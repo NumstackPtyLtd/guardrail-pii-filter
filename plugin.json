@@ -1,0 +1,9 @@
+{
+  "id": "pii-filter",
+  "name": "PII Filter",
+  "description": "Detects and redacts personally identifiable information from queries before they reach the AI.",
+  "author": "Numstack",
+  "version": "0.1.0",
+  "stage": "pre-llm",
+  "entry": "index.js"
+}
